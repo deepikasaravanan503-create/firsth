@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profile Picture Upload - Custom Style</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 50px;
+    }
+
+    .login-form {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .login-form h2 {
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    /* Hide the default file input */
+    input[type="file"] {
+      display: none;
+    }
+
+    /* Custom profile picture wrapper */
+    .profile-pic-wrapper {
+      margin: 0 auto 20px;
+      width: 130px;
+      height: 130px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    /* Circular placeholder or uploaded image */
+    .profile-pic-wrapper img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #4CAF50;
+      transition: opacity 0.3s ease;
+      display: block;
+    }
+
+    /* Camera icon overlay */
+    .profile-pic-wrapper::after {
+      content: "\1F4F7"; /* 📷 Unicode camera icon */
+      font-size: 30px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.5);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .profile-pic-wrapper:hover::after {
+      background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #45a049;
+    }
+
+    .profile-display {
+      display: none;
+      text-align: center;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+
+    .profile-display img {
+      max-width: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <form class="login-form" id="userForm">
+    <h2>User Login</h2>
+
+    <div class="profile-pic-wrapper" id="profilePicWrapper" title="Click to upload profile picture">
+      <img id="profilePreview" src="https://via.placeholder.com/130?text=+" alt="Profile Picture" />
+    </div>
+
+    <input type="file" id="profile" accept="image/*" required />
+
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required placeholder="Enter your full name" />
+    </div>
+
+    <div class="form-group">
+      <label for="department">Department</label>
+      <input type="text" id="department" required placeholder="Enter your department" />
+    </div>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <div class="profile-display" id="profileDisplay">
+    <img id="displayImage" alt="Profile Picture" />
+    <h3 id="displayName"></h3>
+    <p id="displayDept"></p>
+  </div>
+
+  <script>
+    const profileInput = document.getElementById('profile');
+    const profilePicWrapper = document.getElementById('profilePicWrapper');
+    const profilePreview = document.getElementById('profilePreview');
+
+    // When clicking the wrapper, open the file picker
+    profilePicWrapper.addEventListener('click', () => {
+      profileInput.click();
+    });
+
+    // When file selected, show preview
+    profileInput.addEventListener('change', () => {
+      const file = profileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profilePreview.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Form submission to show profile info and image
+    const form = document.getElementById('userForm');
+    const display = document.getElementById('profileDisplay');
+    const displayImage = document.getElementById('displayImage');
+    const displayName = document.getElementById('displayName');
+    const displayDept = document.getElementById('displayDept');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const dept = document.getElementById('department').value.trim();
+      const file = profileInput.files[0];
+
+      if (!file) {
+        alert('Please upload a profile picture.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        displayImage.src = e.target.result;
+        displayName.textContent = name;
+        displayDept.textContent = `Department: ${dept}`;
+        display.style.display = 'block';
+        window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      }
+      reader.readAsDataURL(file);
+    });
+  </script>
+
+</body>
+</html>

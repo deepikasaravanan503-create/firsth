@@ -1,0 +1,11 @@
+name=input("Enter your name:")
+rollno=int(input("Enter your rollno:"))
+age=int(input("Enter your age:"))
+email=input("Enter your email:")
+address=input("Enter address:")
+
+print("Name:",name)
+print("Roll no:",rollno)
+print("Age:",age)
+print("Email:",email)
+print("Address:",address)

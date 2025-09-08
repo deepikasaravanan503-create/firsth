@@ -1,0 +1,42 @@
+
+<html>
+<head>
+  <title>Simple JavaScript Form</title>
+</head>
+<body>
+
+<h2>User Information Form</h2>
+
+<form id="userForm">
+  Name: <input type="text" id="name"><br><br>
+  Age: <input type="text" id="age"><br><br>
+  Email: <input type="email" id="email"><br><br>
+  <button type="button" onclick="submitForm()">Submit</button>
+</form>
+
+<h3>Form Output:</h3>
+<div id="result"></div>
+
+<script>
+function submitForm() {
+    let name  = document.getElementById("name").value;
+    let age   = document.getElementById("age").value;
+    let email = document.getElementById("email").value;
+
+    if(name === "" || age === "" || email === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let output = `
+        <strong>Name:</strong> ${name} <br>
+        <strong>Age:</strong> ${age} <br>
+        <strong>Email:</strong> ${email}
+    `;
+
+    document.getElementById("result").innerHTML = output;
+}
+</script>
+
+</body>
+</html>
